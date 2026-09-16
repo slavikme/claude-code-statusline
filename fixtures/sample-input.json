@@ -1,0 +1,26 @@
+{
+  "cwd": "/home/user/projects/my-app",
+  "model": {
+    "id": "claude-fable-5-1",
+    "display_name": "Fable 5.1"
+  },
+  "effort": {
+    "level": "high"
+  },
+  "context_window": {
+    "total_input_tokens": 155000,
+    "context_window_size": 1000000,
+    "used_percentage": 16
+  },
+  "cost": {
+    "total_cost_usd": 1.23
+  },
+  "rate_limits": {
+    "five_hour": {
+      "used_percentage": 13
+    },
+    "seven_day": {
+      "used_percentage": 65
+    }
+  }
+}
