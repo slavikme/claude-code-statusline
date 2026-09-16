@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Claude Code status line — robbyrussell Oh My Zsh theme style
 # https://github.com/slavikme/claude-code-statusline
-STATUSLINE_VERSION="1.0.0"
+STATUSLINE_VERSION="1.1.0"
 
 # Model-scoped weekly limit to surface (matched case-insensitively against the
 # server's display name) and the short label used for it on the bar.

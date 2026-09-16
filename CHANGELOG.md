@@ -3,6 +3,11 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-09-16
+
+### Removed
+- `legacy/billing-fetch-cookie.py`. The browser-cookie approach is superseded by the keychain OAuth fetcher and is no longer needed for reference.
+
 ## [1.0.0] - 2026-09-16
 
 Initial versioned release. Consolidates the status line as it evolved before versioning was introduced.
@@ -17,7 +22,7 @@ Initial versioned release. Consolidates the status line as it evolved before ver
 - Attention colors: tokens (normal <140k, medium 140–200k, high 200–300k, critical >300k) and percentages (normal <60%, medium 60–80%, high 80–90%, critical >90%).
 - `billing-fetch.py` authenticates with Claude Code's own OAuth token from the macOS keychain and uses only the Python standard library.
 - `install.sh` / `uninstall.sh`, a `fixtures/sample-input.json` for local rendering, and `scripts/release.sh`.
-- `legacy/billing-fetch-cookie.py`: the previous browser-cookie based fetcher, kept for reference only.
+- `legacy/billing-fetch-cookie.py`: the previous browser-cookie based fetcher, kept for reference only (removed in 1.1.0).
 
 ### Removed
 - Context percentage, session cost and estimated next-message cost from line 2.
