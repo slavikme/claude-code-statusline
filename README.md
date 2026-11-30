@@ -16,7 +16,7 @@ Line 2 is a dot-separated list of usage stats, each colored by how close it is t
 | Segment | Meaning | Source |
 |---|---|---|
 | `Fable 5.1·high` | Model and effort level. Model has a fixed color; each effort level has its own. | Claude Code payload |
-| `155k/1000k tok` | Tokens in the context window vs the window size. | Claude Code payload |
+| `155k/1000k tok` | Tokens in the context window vs the auto-compact window, or the full window size when no auto-compact window is set. | Claude Code payload, `CLAUDE_CODE_AUTO_COMPACT_WINDOW` or `autoCompactWindow` setting |
 | `5h:13%(3h39m)` | 5-hour plan limit used, and time until it resets. | Claude Code payload |
 | `7d:65%(2d4h)` | 7-day plan limit used, and time until it resets. | Claude Code payload |
 | `7d-fbl:84%(2d4h)` | Weekly limit scoped to one model (default: Fable). | Payload if present, otherwise usage endpoint |
