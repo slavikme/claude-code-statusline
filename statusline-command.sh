@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Claude Code status line — robbyrussell Oh My Zsh theme style
 # https://github.com/slavikme/claude-code-statusline
-STATUSLINE_VERSION="1.1.0"
+STATUSLINE_VERSION="1.1.1"
 
 # Model-scoped weekly limit to surface (matched case-insensitively against the
 # server's display name) and the short label used for it on the bar.
@@ -46,6 +46,34 @@ color_pct_label() {  # $1 = pct, $2 = label
   printf '%s%s%s' "$(pct_color "$1")" "$2" "$RST"
 }
 
+# Auto-compact window in tokens, resolved the way Claude Code does: the
+# CLAUDE_CODE_AUTO_COMPACT_WINDOW env var wins, then settings files from most to
+# least specific, where modelSettings.<model>.autoCompactWindow beats the
+# top-level autoCompactWindow within one file. The payload does not carry this
+# value. Prints nothing for "auto" or when unset, so the caller keeps the full
+# window.
+autocompact_window() {  # $1 = model id, $2 = project dir
+  local env_val="${CLAUDE_CODE_AUTO_COMPACT_WINDOW:-}"
+  case "$env_val" in
+    ''|*[!0-9]*) ;;
+    *) printf '%s' "$env_val"; return ;;
+  esac
+  [ -n "$env_val" ] && return   # "auto" or other non-numeric: model default
+
+  # Keys match the canonical model name, so drop "[1m]" and a date suffix.
+  local key="${1%%\[*}"
+  key=$(printf '%s' "$key" | sed -E 's/-[0-9]{8}$//')
+  local f v
+  for f in "$2/.claude/settings.local.json" "$2/.claude/settings.json" \
+           "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json"; do
+    [ -r "$f" ] || continue
+    v=$(jq -r --arg m "$key" '.modelSettings[$m].autoCompactWindow // .autoCompactWindow // empty' "$f" 2>/dev/null)
+    [ -z "$v" ] && continue
+    case "$v" in *[!0-9]*) return ;; esac   # "auto"
+    printf '%s' "$v"; return
+  done
+}
+
 input=$(cat)
 # echo "$input" > /tmp/cc-statusline.json  # debug: inspect JSON fields
 
@@ -54,6 +82,13 @@ model=$(echo "$input" | jq -r '.model.display_name')
 input_tokens=$(echo "$input" | jq -r '.context_window.total_input_tokens // empty')
 max_tokens=$(echo "$input" | jq -r '.context_window.context_window_size // empty')
 used_pct=$(echo "$input" | jq -r '.context_window.used_percentage // empty')
+model_id=$(echo "$input" | jq -r '.model.id // empty')
+project_dir=$(echo "$input" | jq -r '.workspace.project_dir // .workspace.current_dir // .cwd // empty')
+# Show the auto-compact window as the max when it is smaller than the real window.
+ac_window=$(autocompact_window "$model_id" "$project_dir")
+if [ -n "$ac_window" ] && [ -n "$max_tokens" ] && [ "$ac_window" -lt "${max_tokens%.*}" ]; then
+  max_tokens=$ac_window
+fi
 session_cost=$(echo "$input" | jq -r '.cost.total_cost_usd // empty')
 effort=$(echo "$input" | jq -r '.effort.level // empty')
 five_hour_pct=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // empty')

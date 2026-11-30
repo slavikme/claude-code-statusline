@@ -3,6 +3,11 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] - 2026-11-30
+
+### Fixed
+- The context segment's maximum now reflects the auto-compact window instead of the model's full context window. The value is read from `CLAUDE_CODE_AUTO_COMPACT_WINDOW`, or from `autoCompactWindow` (per-model under `modelSettings`, or top-level) in the project and user settings files. With `"auto"` or no setting, the full window is shown as before.
+
 ## [1.1.0] - 2026-09-16
 
 ### Removed
